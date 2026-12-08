@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSM Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FSM Simulator</h1>
+    <p>Simulator visual DFA dan NFA, langkah demi langkah</p>
+  </header>
+
+  <main>
+    <section class="panel definition-panel">
+      <h2>Definisi Mesin <span id="type" class="badge">-</span></h2>
+      <label for="examples">Contoh</label>
+      <select id="examples"><option value="">(definisi sendiri)</option></select>
+      <label for="definition">Tupel mesin (Q, q0, F, Σ, δ)</label>
+      <textarea id="definition" rows="18" spellcheck="false"></textarea>
+      <button id="build" class="primary">Buat Diagram</button>
+      <pre id="error" class="error" role="alert"></pre>
+      <details>
+        <summary>Cara menulis definisi</summary>
+        <ul>
+          <li><code>#states</code>, <code>#alphabet</code>, <code>#accepting</code>: satu item per baris.</li>
+          <li><code>#initial</code>: tepat satu state.</li>
+          <li><code>#transitions</code>: <code>q0:a&gt;q1</code></li>
+          <li>NFA: <code>q0:a&gt;q0,q1</code></li>
+          <li>Epsilon: <code>q0:$&gt;q1</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <div class="workspace">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Diagram State</h2>
+          <div class="tools">
+            <button id="zoom-out" aria-label="Perkecil">−</button>
+            <button id="zoom-in" aria-label="Perbesar">+</button>
+            <button id="relayout">Rapikan</button>
+          </div>
+        </div>
+        <svg id="diagram" role="img" aria-label="Diagram state mesin"></svg>
+        <p class="hint">Geser node untuk mengatur posisi, geser latar untuk memindahkan, scroll untuk zoom.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Uji String</h2>
+        <input id="input" type="text" placeholder="mis. aabb (kosong = ε)" autocomplete="off" spellcheck="false" aria-label="String uji">
+        <p id="input-error" class="error" role="alert"></p>
+        <div class="controls">
+          <button id="start" class="primary">Start</button>
+          <button id="reset">Reset</button>
+          <button id="back">◀ Step Backward</button>
+          <button id="forward">Step Forward ▶</button>
+          <button id="run">Run All ⏭</button>
+          <button id="play">Animasikan</button>
+        </div>
+        <div id="tape" aria-label="Pita input"></div>
+        <div id="status" aria-live="polite"></div>
+        <p id="active"></p>
+        <ol id="log"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>Tabel Transisi</h2>
+        <div class="scroll"><table id="table"></table></div>
+        <p class="hint">→ state awal, * state akhir</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>Tugas Teori Bahasa dan Otomata &mdash; by Ahmad Sholahuddin Putra Universitas Hasyim Asy'ari</footer>
+
+  <div class="watermark" aria-label="Dibuat oleh Ahmad Sholahuddin Putra, Universitas Hasyim Asy'ari">
+    by Ahmad Sholahuddin Putra<br>
+    Universitas Hasyim Asy'ari
+  </div>
+
+  <script src="fsm.js"></script>
+  <script src="examples.js"></script>
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
